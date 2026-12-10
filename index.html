@@ -37,7 +37,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@500;600;700;800&family=Unbounded:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="bg-void-950 text-void-200 antialiased selection:bg-white selection:text-void-950">
@@ -66,7 +66,7 @@
         <a href="#contact" class="btn-primary">Связаться</a>
       </div>
 
-      <button id="menu-toggle" type="button" class="relative z-50 flex h-10 w-10 items-center justify-center rounded-lg border border-void-600 bg-void-900 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+      <button id="menu-toggle" type="button" class="relative z-50 flex h-11 w-11 items-center justify-center rounded-lg border border-void-600 bg-void-900 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
         <span class="hamburger" aria-hidden="true">
           <span></span>
           <span></span>
@@ -88,12 +88,12 @@
 
   <main>
     <!-- Hero -->
-    <section id="hero" class="relative flex min-h-screen items-center pt-24 pb-20">
-      <div class="mx-auto max-w-6xl px-6 lg:px-8">
-        <div class="reveal max-w-3xl">
-          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-void-600 bg-void-900/80 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-void-300 backdrop-blur-sm">
-            <span class="pulse-dot h-1.5 w-1.5 rounded-full bg-white"></span>
-            Frontend · Backend · UX/UI · VibeCoding
+    <section id="hero" class="relative flex items-center">
+      <div class="hero-shell mx-auto w-full max-w-6xl px-6 lg:px-8">
+        <div class="hero-copy reveal">
+          <p class="mb-6 inline-block rounded-full border border-void-600 bg-void-900/80 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-void-300 backdrop-blur-sm">
+            <span class="pulse-dot mr-1 inline-block h-1.5 w-1.5 rounded-full bg-white align-middle"></span>
+            Frontend · Backend · UX/UI · <span class="vibecoding">VibeCoding</span>
           </p>
           <h1 class="headline-display font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-7xl">
             Продукты любой сложности —
@@ -108,7 +108,7 @@
           </div>
         </div>
 
-        <div class="reveal reveal-delay-2 mt-20 grid gap-4 sm:grid-cols-3">
+        <div class="hero-stats reveal reveal-delay-2 grid sm:grid-cols-3">
           <div class="stat-card">
             <span class="font-display text-3xl font-bold text-white">Full</span>
             <p class="mt-1 text-sm text-void-400">UX, код и деплой — одной командой</p>
@@ -126,12 +126,21 @@
     </section>
 
     <!-- Approach / VibeCoding -->
-    <section id="approach" class="relative py-24 lg:py-32">
+    <section id="approach" class="relative py-16 lg:py-24">
       <div class="mx-auto max-w-6xl px-6 lg:px-8">
         <div class="reveal mb-16 max-w-2xl">
           <span class="section-label">Наш подход</span>
           <h2 class="headline-display mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            <span class="text-gradient">VibeCoding</span> — когда ИИ усиливает инженера, а не заменяет его
+            <svg class="headline-word" viewBox="0 0 306 74" role="img" aria-label="VibeCoding">
+              <defs>
+                <linearGradient id="vibecoding-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e8e8e8" />
+                  <stop offset="100%" stop-color="#a8a8a8" />
+                </linearGradient>
+              </defs>
+              <text class="vibecoding" x="2" y="52" font-size="50" textLength="295" lengthAdjust="spacingAndGlyphs"
+                    fill="url(#vibecoding-gradient)" aria-hidden="true">VibeCoding</text>
+            </svg> — когда ИИ усиливает инженера, а не заменяет его
           </h2>
         </div>
 
@@ -161,9 +170,9 @@
           </article>
         </div>
 
-        <blockquote class="reveal reveal-delay-2 mt-12 rounded-2xl border border-void-700 bg-void-900/50 p-8 backdrop-blur-sm lg:p-10">
+        <blockquote class="approach-quote reveal reveal-delay-2 mt-12 p-6 sm:p-8 lg:p-10">
           <p class="font-display text-lg font-medium leading-relaxed text-void-100 sm:text-xl">
-            «Мы не продаём магию промптов. Мы продаём инженерную дисциплину, ускоренную современными инструментами. VibeCoding — это культура: думать как архитектор, действовать как команда из десяти — с помощью ИИ.»
+            «Мы не продаём магию промптов. Мы продаём инженерную дисциплину, ускоренную современными инструментами. <span class="vibecoding">VibeCoding</span> — это культура: думать как архитектор, действовать как команда из десяти — с помощью ИИ.»
           </p>
           <footer class="mt-6 text-sm text-void-400">— философия VoidDev</footer>
         </blockquote>
@@ -171,9 +180,9 @@
     </section>
 
     <!-- Services -->
-    <section id="services" class="relative py-24 lg:py-32">
+    <section id="services" class="relative py-16 lg:py-24">
       <div class="section-divider mx-auto max-w-6xl px-6 lg:px-8" aria-hidden="true"></div>
-      <div class="mx-auto max-w-6xl px-6 pt-24 lg:px-8 lg:pt-32">
+      <div class="mx-auto max-w-6xl px-6 pt-12 lg:px-8 lg:pt-16">
         <div class="reveal mb-16 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div class="max-w-2xl">
             <span class="section-label">Услуги</span>
@@ -243,7 +252,7 @@
     </section>
 
     <!-- Tech Stack -->
-    <section id="stack" class="relative py-24 lg:py-32">
+    <section id="stack" class="relative py-16 lg:py-24">
       <div class="mx-auto max-w-6xl px-6 lg:px-8">
         <div class="reveal mb-16 max-w-2xl">
           <span class="section-label">Технологии</span>
@@ -308,9 +317,9 @@
     </section>
 
     <!-- CTA / Contact anchor -->
-    <section id="contact" class="relative py-24 lg:py-32">
+    <section id="contact" class="relative py-16 lg:py-24">
       <div class="section-divider mx-auto max-w-6xl px-6 lg:px-8" aria-hidden="true"></div>
-      <div class="mx-auto max-w-6xl px-6 pt-24 lg:px-8 lg:pt-32">
+      <div class="mx-auto max-w-6xl px-6 pt-12 lg:px-8 lg:pt-16">
         <div class="reveal cta-block">
           <span class="cta-glow" aria-hidden="true"></span>
           <span class="cta-grid" aria-hidden="true"></span>
@@ -332,17 +341,17 @@
               </ul>
             </div>
             <div class="cta-channels">
-              <a href="mailto:hello@voiddev.studio" class="cta-channel cta-channel--primary">
+              <a href="mailto:hello@voiddev.ru" class="cta-channel cta-channel--primary">
                 <span class="cta-channel-icon" aria-hidden="true">
                   <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
                 </span>
                 <span class="cta-channel-body">
                   <span class="cta-channel-label">Email</span>
-                  <span class="cta-channel-value">hello@voiddev.studio</span>
+                  <span class="cta-channel-value">hello@voiddev.ru</span>
                 </span>
                 <span class="cta-channel-arrow" aria-hidden="true">→</span>
               </a>
-              <a href="https://t.me/voiddev" target="_blank" rel="noopener noreferrer" class="cta-channel">
+              <a href="https://t.me/voiddevv" target="_blank" rel="noopener noreferrer" class="cta-channel">
                 <span class="cta-channel-icon" aria-hidden="true">
                   <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 </span>
@@ -381,7 +390,7 @@
             <span class="font-display font-semibold text-white">VoidDev</span>
           </a>
           <p class="mt-4 max-w-xs text-sm text-void-400">
-            Разработка цифровых продуктов любой сложности. Инженерия, дизайн и VibeCoding.
+            Разработка цифровых продуктов любой сложности. Инженерия, дизайн и <span class="vibecoding">VibeCoding</span>.
           </p>
         </div>
 
@@ -389,7 +398,7 @@
           <div>
             <h4 class="text-xs font-semibold uppercase tracking-widest text-void-400">Контакты</h4>
             <ul class="mt-4 space-y-2 text-sm">
-              <li><a href="mailto:hello@voiddev.studio" class="footer-link">hello@voiddev.studio</a></li>
+              <li><a href="mailto:hello@voiddev.ru" class="footer-link">hello@voiddev.ru</a></li>
               <li><a href="https://t.me/voiddevv" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram</a></li>
             </ul>
           </div>

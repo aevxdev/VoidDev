@@ -24,6 +24,67 @@
   pointer-events: none;
 }
 
+/* The hero grid follows the same edges as the content below. */
+#hero {
+  min-height: min(52rem, 100svh);
+  padding-block: 7rem 3.5rem;
+}
+
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-copy {
+  max-width: 46rem;
+}
+
+#hero h1 {
+  font-size: clamp(2.15rem, 6.1vw, 4.65rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.hero-stats {
+  gap: 1px;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  overflow: hidden;
+  border: 1px solid #303030;
+  border-radius: .75rem;
+  background: #303030;
+}
+
+main section[id] {
+  scroll-margin-top: 5rem;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid #e8e8e8;
+  outline-offset: 4px;
+}
+
+@media (min-width: 64rem) {
+  .hero-shell::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -1rem;
+    right: 2rem;
+    width: 31%;
+    aspect-ratio: 1;
+    background:
+      repeating-radial-gradient(circle at center, transparent 0 1.25rem, #343434 1.25rem calc(1.25rem + 1px)),
+      linear-gradient(90deg, transparent calc(50% - .5px), #343434 50%, transparent calc(50% + .5px)),
+      linear-gradient(0deg, transparent calc(50% - .5px), #343434 50%, transparent calc(50% + .5px));
+    mask-image: radial-gradient(circle, black 12%, transparent 68%);
+    pointer-events: none;
+  }
+
+  .hero-copy {
+    max-width: min(46rem, 70%);
+  }
+}
+
 /* Display headings — prevent descender clipping (Syne g, y, p) */
 .headline-display {
   line-height: 1.22;
@@ -32,19 +93,43 @@
 
 /* Typography accents */
 .text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #9a9a9a 50%, #6b6b6b 100%);
+  background: linear-gradient(105deg, #e8e8e8 0%, #a8a8a8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.headline-word {
+  display: inline-block;
+  width: 6.12em;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  vertical-align: -0.44em;
+}
+
+.vibecoding {
+  font-family: 'Unbounded', 'DM Sans', system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.headline-word text {
+  letter-spacing: -0.025em;
+}
+
+@media (forced-colors: active) {
+  .headline-word text {
+    fill: CanvasText;
+  }
 }
 
 .section-label {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #6b6b6b;
+  color: #929292;
 }
 
 .section-divider {
@@ -60,8 +145,12 @@
   transition: color 0.25s ease;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link:focus-visible {
   color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: .4em;
+  text-decoration-color: #9a9a9a;
 }
 
 .mobile-nav-link {
@@ -196,23 +285,19 @@
 
 /* Cards */
 .stat-card {
-  padding: 1.5rem;
-  border-radius: 1rem;
-  border: 1px solid #1f1f1f;
-  background: rgba(20, 20, 20, 0.6);
-  backdrop-filter: blur(8px);
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  background: #101010;
 }
 
-.stat-card:hover {
-  border-color: #404040;
-  transform: translateY(-2px);
+.stat-card p {
+  color: #a4a4a4;
 }
 
 .approach-card {
-  padding: 2rem;
-  border-radius: 1.25rem;
-  border: 1px solid #1f1f1f;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: .875rem;
+  border: 1px solid #303030;
   background: linear-gradient(145deg, rgba(20, 20, 20, 0.8), rgba(10, 10, 10, 0.9));
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
@@ -222,12 +307,17 @@
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
+.approach-quote {
+  border-inline-start: 2px solid #6b6b6b;
+  background: linear-gradient(90deg, #121212, #090909);
+}
+
 .service-card {
   display: flex;
   flex-direction: column;
-  padding: 2rem;
-  border-radius: 1.25rem;
-  border: 1px solid #1f1f1f;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: .875rem;
+  border: 1px solid #303030;
   background: #0a0a0a;
   transition: border-color 0.35s ease, transform 0.35s ease, background 0.35s ease;
 }
@@ -235,7 +325,7 @@
 .service-card:hover {
   border-color: #404040;
   background: #141414;
-  transform: translateY(-4px);
+  transform: translateY(-2px);
 }
 
 .service-number {
@@ -243,7 +333,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: #404040;
+  color: #909090;
   transition: color 0.35s ease;
 }
 
@@ -364,7 +454,7 @@
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-size: 2.5rem 2.5rem;
   mask-image: linear-gradient(135deg, black 0%, transparent 65%);
   pointer-events: none;
 }
@@ -396,7 +486,7 @@
   z-index: 1;
   display: grid;
   gap: 2.5rem;
-  padding: 2.5rem 1.75rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 3vw, 1.75rem);
 }
 
 @media (min-width: 1024px) {
